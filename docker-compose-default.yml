@@ -1,0 +1,11 @@
+services:
+  ceci-n-est-pas-une-bellcore:
+    image: anssi/fcsc2026-hardware-ceci-n-est-pas-une-bellcore:latest
+    environment:
+      - HOOS_CTF_EMAIL=${HOOS_CTF_EMAIL:-}
+      - HOOS_CTF_USERNAME=${HOOS_CTF_USERNAME:-}
+      - LANGUAGE=${LANGUAGE:-fr}
+    labels:
+      ho.ctf.cyrhades: "challenge"
+    ports:
+      - ${PORT}:4000

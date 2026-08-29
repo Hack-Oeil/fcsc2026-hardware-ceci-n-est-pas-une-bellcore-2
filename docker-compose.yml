@@ -1,0 +1,18 @@
+services:
+  ssh-668.cyrhades.fr:
+    container_name: ssh-668
+    build:
+      context: ./.docker/ssh
+      args:
+        LANGUAGE: ${LANGUAGE:-fr}
+    labels:
+      ho.ctf.cyrhades: "challenge"
+      ho.ctf.cyrhades.webssh: "1"
+    environment:
+      SSH_HOSTNAME: "ssh-668.cyrhades.fr"
+      SSH_PORT: 22
+      SSH_USERNAME: "cyrhades"
+      SSH_PASSWORD: "secret"
+    restart: unless-stopped
+  ceci-n-est-pas-une-bellcore.cyrhades.fr:
+    image: anssi/fcsc2026-hardware-ceci-n-est-pas-une-bellcore:latest
